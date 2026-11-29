@@ -1131,16 +1131,38 @@
             return hints;
         }
 
-        let stats = {};
-        try {
-            stats = JSON.parse(localStorage.getItem('heartQuestStats') || '{}') || {};
-            if (typeof stats !== 'object') stats = {};
-        } catch (e) {
-            // Corrupt or unreadable storage shouldn't take the whole game down.
-            stats = {};
+        const LEGACY_NAME_ENTITIES = {
+            '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'"
+        };
+
+        function readStats(raw) {
+            const safeStats = Object.create(null);
+            const parsed = JSON.parse(raw || '{}');
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return safeStats;
+            for (const [storedName, record] of Object.entries(parsed)) {
+                if (!record || typeof record !== 'object' || Array.isArray(record)) continue;
+                // Older game versions saved both plain names and already encoded names.
+                // Decode one known layer, then encode before any HTML rendering.
+                const name = sanitize(storedName.replace(/&(?:amp|lt|gt|quot|#39);/g, entity => LEGACY_NAME_ENTITIES[entity]));
+                const natural = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
+                const saved = safeStats[name] || { wins: 0, losses: 0, bestScore: 0 };
+                safeStats[name] = {
+                    wins: Math.min(Number.MAX_SAFE_INTEGER, saved.wins + natural(record.wins)),
+                    losses: Math.min(Number.MAX_SAFE_INTEGER, saved.losses + natural(record.losses)),
+                    bestScore: Math.max(saved.bestScore, natural(record.bestScore))
+                };
+            }
+            return safeStats;
         }
 
-        const VERSION = 'v2.1.0';
+        let stats = Object.create(null);
+        try {
+            stats = readStats(localStorage.getItem('heartQuestStats'));
+        } catch (e) {
+            // Corrupt or unreadable storage shouldn't take the whole game down.
+        }
+
+        const VERSION = 'v2.1.1';
 
         function showAbout() {
             gameState.showAbout = true;

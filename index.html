@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heart Quest - A Dating Game</title>
+    <meta name="description" content="Heart Quest is a browser dating game by Hulki Okan Tabak. Meet characters across ten locations and build relationships through choices and dialogue.">
+    <link rel="canonical" href="https://hulkiokantabak.github.io/heart-quest/">
     <link rel="icon" href="icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
@@ -483,6 +485,20 @@
             background: #f5f7ff;
         }
 
+        .guide-link {
+            display: block;
+            margin: 6px auto 18px;
+            padding: 10px;
+            width: fit-content;
+            color: #5c3c84;
+            text-underline-offset: 3px;
+        }
+
+        .guide-link:focus-visible {
+            outline: 2px solid #5c3c84;
+            outline-offset: 2px;
+        }
+
         .scene-desc {
             background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
             padding: 15px;
@@ -677,14 +693,16 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div style="font-size: 3em; animation: pulse 2s infinite;">💕</div>
+    <main class="container">
+        <header class="header">
+            <div aria-hidden="true" style="font-size: 3em; animation: pulse 2s infinite;">💕</div>
             <h1>Heart Quest</h1>
-            <p class="subtitle">A Dating Game</p>
+            <p class="subtitle">A browser dating game about building relationships through choices and conversation.</p>
+        </header>
+        <div id="app">
+            <p class="info-box">The game needs JavaScript to play. <a href="about.html">Read about Heart Quest</a>.</p>
         </div>
-        <div id="app"></div>
-    </div>
+    </main>
 
     <script>
         const app = document.getElementById('app');
@@ -1177,7 +1195,7 @@
         function renderFooter() {
             return `
                 <div class="footer">
-                    Heart Quest ${VERSION} | <a onclick="showAbout()">About</a>
+                    Heart Quest ${VERSION} | <a href="about.html" target="_blank" rel="noopener">How to play</a>
                 </div>
             `;
         }
@@ -1582,9 +1600,8 @@
             if (gameState.screen === 'menu') {
                 app.innerHTML = `
                     <div style="text-align: center;">
-                        <h2 style="color: #667eea; margin: 20px 0;">Welcome to Heart Quest!</h2>
-                        <p style="color: #666; margin-bottom: 30px;">Find love through meaningful connections</p>
                         <button class="btn-primary" onclick="quickStart()">⚡ Quick Start</button>
+                        <a class="guide-link" href="about.html" target="_blank" rel="noopener">How to play (opens in a new tab)</a>
                         <button class="btn-secondary" onclick="gameState.screen = 'name'; render();">🎮 New Game (Custom)</button>
                         <button class="btn-secondary" onclick="gameState.screen = 'stats'; render();">📊 View Stats</button>
                         <button class="btn-secondary" onclick="showAbout()">ℹ️ About</button>
@@ -1599,6 +1616,7 @@
                         <h2 style="color: #667eea; margin: 20px 0;">📊 Your Dating History</h2>
                         <div class="info-box">
                             <strong>Total Games Played:</strong> ${totalGames}
+                            <p>Completed games are saved in this browser when you see Results.</p>
                         </div>
                         <div class="leaderboard">
                             ${Object.entries(stats).map(([name, s]) => {

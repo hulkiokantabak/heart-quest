@@ -6,6 +6,11 @@
     <title>Heart Quest - A Dating Game</title>
     <meta name="description" content="Heart Quest is a browser dating game by Hulki Okan Tabak. Meet characters across ten locations and build relationships through choices and dialogue.">
     <link rel="canonical" href="https://hulkiokantabak.github.io/heart-quest/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Heart Quest - A Dating Game">
+    <meta property="og:description" content="Meet 12 characters across ten locations in Hulki Okan Tabak’s browser dating game. Build relationships through choices and conversation.">
+    <meta property="og:url" content="https://hulkiokantabak.github.io/heart-quest/">
+    <meta property="og:image" content="https://hulkiokantabak.github.io/heart-quest/icon-512.png">
     <link rel="icon" href="icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
@@ -693,11 +698,13 @@
     </style>
 </head>
 <body>
-    <main class="container">
+    <main class="container" itemscope itemtype="https://schema.org/VideoGame">
+        <span hidden itemprop="author" itemscope itemtype="https://schema.org/Person"><meta itemprop="name" content="Hulki Okan Tabak"></span>
+        <meta itemprop="gamePlatform" content="Web browser">
         <header class="header">
             <div aria-hidden="true" style="font-size: 3em; animation: pulse 2s infinite;">💕</div>
-            <h1>Heart Quest</h1>
-            <p class="subtitle">A browser dating game about building relationships through choices and conversation.</p>
+            <h1 itemprop="name">Heart Quest</h1>
+            <p class="subtitle" itemprop="description">A browser dating game about building relationships through choices and conversation.</p>
         </header>
         <div id="app">
             <p class="info-box">The game needs JavaScript to play. <a href="about.html">Read about Heart Quest</a>.</p>
